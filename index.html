@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>US Presidential Elections 1789-2024</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+    <script type="module" src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>US Presidential Elections 1789-2024</h1>
+          <p class="subtitle">State-level timeline with county drill-down where modern county returns are available.</p>
+        </div>
+        <div class="controls">
+          <button id="play-btn" class="btn">Play</button>
+          <button id="state-view-btn" class="btn" hidden>Back to States</button>
+          <label class="toggle">
+            <input id="swing-toggle" type="checkbox" />
+            <span>Swing states (≤5% margin)</span>
+          </label>
+        </div>
+      </header>
+
+      <section class="layout">
+        <div class="map-pane">
+          <div class="year-row">
+            <label for="year-slider">Year</label>
+            <input id="year-slider" type="range" />
+            <strong id="year-label">2024</strong>
+          </div>
+          <div id="map" class="map"></div>
+          <div id="map-hint" class="map-hint"></div>
+        </div>
+
+        <aside class="sidebar">
+          <h2>Election Snapshot</h2>
+          <div class="stat"><span>Winner</span><strong id="winner-name">-</strong></div>
+          <div class="stat"><span>Party</span><strong id="winner-party">-</strong></div>
+          <div class="stat"><span>Electoral Votes</span><strong id="winner-ev">-</strong></div>
+          <div class="stat"><span>Popular Vote %</span><strong id="winner-pop">-</strong></div>
+          <div class="chart-wrap">
+            <h3>Electoral College Breakdown</h3>
+            <div id="ev-chart" class="ev-chart"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="timeline-wrap">
+        <div id="timeline" class="timeline" aria-label="Election years"></div>
+      </section>
+
+      <footer class="footnote">
+        <p id="data-note"></p>
+      </footer>
+    </div>
+  </body>
+</html>
